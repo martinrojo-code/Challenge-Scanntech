@@ -1,0 +1,9 @@
+.venv
+.env
+data
+eval/results
+**/__pycache__
+.pytest_cache
+docs
+.cursor
+slides

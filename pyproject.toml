@@ -1,0 +1,37 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "RAG sobre 'An Introduction to Statistical Learning with Python' (AICore AIE Challenge)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pymupdf>=1.24",
+    "chromadb>=1.0",
+    "bm25s>=0.2",
+    "PyStemmer>=2.2",
+    "numpy>=1.26",
+    "openai>=1.60",
+    "boto3>=1.35",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+eval = ["ragas>=0.2", "langchain-openai>=0.2", "datasets>=2.20", "pandas>=2.2"]
+
+[project.scripts]
+rag = "rag.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

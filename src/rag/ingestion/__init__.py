@@ -1,0 +1,1 @@
+"""Ingesta: PDF → secciones → chunks."""

@@ -1,0 +1,80 @@
+{
+  "name": "docker",
+  "n_in_scope": 37,
+  "n_scored": {
+    "faithfulness": 37,
+    "answer_relevancy": 37,
+    "context_precision": 37,
+    "context_recall": 37
+  },
+  "faithfulness": 0.997,
+  "answer_relevancy": 0.814,
+  "context_precision": 0.833,
+  "context_recall": 0.938,
+  "abstention_accuracy_oos": 1.0,
+  "false_abstention_rate": 0.0,
+  "by_type": {
+    "code": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.709,
+      "context_precision": 0.705,
+      "context_recall": 0.88
+    },
+    "conceptual": {
+      "faithfulness": 0.996,
+      "answer_relevancy": 0.818,
+      "context_precision": 0.932,
+      "context_recall": 0.922
+    },
+    "factual": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.824,
+      "context_precision": 0.8,
+      "context_recall": 0.989
+    },
+    "multi_hop": {
+      "faithfulness": 0.985,
+      "answer_relevancy": 0.901,
+      "context_precision": 0.82,
+      "context_recall": 0.877
+    },
+    "numeric": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.874,
+      "context_precision": 0.45,
+      "context_recall": 1.0
+    }
+  },
+  "by_lang": {
+    "es": {
+      "faithfulness": 0.997,
+      "answer_relevancy": 0.792,
+      "context_precision": 0.814,
+      "context_recall": 0.894
+    },
+    "en": {
+      "faithfulness": 0.998,
+      "answer_relevancy": 0.834,
+      "context_precision": 0.85,
+      "context_recall": 0.981
+    }
+  },
+  "avg_latency_ms": {
+    "retrieve": 738.658,
+    "rerank": 0.0,
+    "generate": 2799.338
+  },
+  "avg_tokens": {
+    "input_tokens": 2845.325,
+    "output_tokens": 213.05
+  },
+  "config": {
+    "chat_model": "gpt-5.6-sol",
+    "judge_model": "gpt-5.6-luna",
+    "embed_model": "text-embedding-3-large",
+    "collection": "islp__structural__text-embedding-3-large",
+    "retrieval_mode": "hybrid",
+    "reranker": "none",
+    "top_k": 6
+  }
+}

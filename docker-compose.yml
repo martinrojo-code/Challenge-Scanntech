@@ -1,0 +1,48 @@
+name: islp-rag
+
+x-app: &app
+  build: .
+  image: islp-rag:latest
+  env_file:
+    - path: .env              # OPENAI_API_KEY y demás (ver .env.example)
+      required: false
+  environment:
+    CHROMA_MODE: http
+    CHROMA_HOST: chroma
+    CHROMA_PORT: "8000"
+  volumes:
+    - ./docs/challenge:/app/docs/challenge:ro
+    - ./data/processed:/app/data/processed
+    - ./data/indexes:/app/data/indexes    # BM25 + chunks (compartido con el host)
+    - ./eval/results:/app/eval/results
+  depends_on:
+    chroma:
+      condition: service_started
+
+services:
+  chroma:
+    image: chromadb/chroma:${CHROMA_VERSION:-1.5.9}   # misma versión que el cliente (uv.lock)
+    volumes:
+      - chroma_data:/data
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  ingest:                     # job: PDF → secciones → chunks → embeddings → Chroma + BM25
+    <<: *app
+    profiles: [jobs]
+    command: ["rag", "build"]
+
+  eval:                       # job: ablación de recuperación + RAGAS
+    <<: *app
+    profiles: [jobs]
+    command: ["sh", "-c", "rag eval retrieval && rag eval ragas --name docker"]
+
+volumes:
+  chroma_data:
